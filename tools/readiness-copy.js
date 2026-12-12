@@ -16,7 +16,7 @@
         { title: "Что проверяют первым", note: "Отмеченные вопросы касаются того, на чем процесс может остановиться.", questions: [0, 1, 2, 3] },
         { title: "Как школа управляет собой", note: "Планы, правила и обратная связь.", questions: [4, 5, 6] },
         { title: "Обучение", note: "Программа и оценивание.", questions: [7, 8] },
-        { title: "Доказательства", note: "Что школа может показать о себе.", questions: [9] }
+        { title: "Опыт со стандартами", note: "С чем школа уже сверяла свою работу.", questions: [9] }
       ],
       questions: [
         { id: "licence", stop: true, title: "Лицензия и обещания родителям",
@@ -55,10 +55,12 @@
           text: "Есть ли единые правила оценивания для всей школы? Используете ли вы данные об успеваемости для решений: поддержка отдельных учеников, изменения в программе?",
           why: "Аккредитация смотрит на то, как учатся ученики. Школа должна показать, как она это узнает и что делает с полученными данными.",
           step: "Запишите правила оценивания и найдите один пример решения за этот год, которое приняли по данным." },
-        { id: "evidence", stop: false, title: "Самооценка и доказательства",
-          text: "Проводила ли школа самооценку по стандартам выбранной организации? Может ли она по каждому стандарту показать доказательство: документ, данные, пример из практики?",
-          why: "Самооценка лежит в основе процесса аккредитации. Оценщики приезжают проверить то, что школа написала о себе, и ищут доказательства.",
-          step: "Возьмите стандарты выбранной организации с ее сайта и по каждому запишите одно доказательство или пометку «нет»." }
+        { id: "standards", stop: false, title: "Опыт со стандартами",
+          text: "С какими стандартами школа уже сверяла свою работу?",
+          options: [["Международные стандарты (CIS, WASC, Cambridge, IB или похожие): пробовали или используем", 2], ["Национальные требования или свои внутренние правила", 1], ["Ни с какими или не знаю", 0]],
+          short: { 2: "международные стандарты", 1: "национальные или свои правила", 0: "ни с какими" },
+          why: "Аккредитация начинается с самооценки по стандартам выбранной организации. Школе, которая уже сверяла себя с внешними стандартами, проще написать самооценку и собрать доказательства: она знает, как такие стандарты устроены и чего в них ждут.",
+          step: "Выберите организацию, к которой присматриваетесь, возьмите ее стандарты с сайта и пройдите один раздел: что вы можете показать, а что нет." }
       ],
       options: [["Да, и это можно показать", 2], ["Частично: есть, но не везде или не на бумаге", 1], ["Нет или не знаю", 0]],
       answerShort: { 2: "да", 1: "частично", 0: "нет" },
@@ -101,7 +103,7 @@
         { title: "What is checked first", note: "Marked questions are where the process can stop.", questions: [0, 1, 2, 3] },
         { title: "How the school runs itself", note: "Plans, policies and feedback.", questions: [4, 5, 6] },
         { title: "Learning", note: "Curriculum and assessment.", questions: [7, 8] },
-        { title: "Evidence", note: "What the school can show about itself.", questions: [9] }
+        { title: "Experience with standards", note: "What the school has already checked its work against.", questions: [9] }
       ],
       questions: [
         { id: "licence", stop: true, title: "Licence and promises to parents",
@@ -140,10 +142,12 @@
           text: "Does the whole school follow one set of assessment rules? Do you use achievement data for decisions such as supporting individual students or changing the curriculum?",
           why: "Accreditation looks at how students learn. The school needs to show how it knows this and what it does with the data.",
           step: "Write down the assessment rules and find one decision this year that was made on the basis of data." },
-        { id: "evidence", stop: false, title: "Self-study and evidence",
-          text: "Has the school completed a self-study against the standards of the chosen organisation? Can it show evidence for each standard: a document, data, an example from practice?",
-          why: "Self-study is at the core of accreditation. Evaluators come to verify what the school wrote about itself, and they look for evidence.",
-          step: "Take the chosen organisation's standards from its website and write down one piece of evidence for each, or mark it “none”." }
+        { id: "standards", stop: false, title: "Experience with standards",
+          text: "Which standards has the school already checked its work against?",
+          options: [["International standards (CIS, WASC, Cambridge, IB or similar): we have tried or use them", 2], ["National requirements or our own internal rules", 1], ["None, or I don't know", 0]],
+          short: { 2: "international standards", 1: "national or own rules", 0: "none" },
+          why: "Accreditation starts with a self-study against the chosen organisation's standards. A school that has already checked itself against outside standards finds the self-study and the evidence easier: it knows how such standards are built and what they expect.",
+          step: "Choose the organisation you are considering, take its standards from its website and go through one section: what you can show and what you cannot." }
       ],
       options: [["Yes, and we can show it", 2], ["Partly: it exists, but not everywhere or not in writing", 1], ["No, or I don't know", 0]],
       answerShort: { 2: "yes", 1: "partly", 0: "no" },
@@ -186,7 +190,7 @@
         { title: "Бірінші не тексеріледі", note: "Белгіленген сұрақтарда процесс тоқтап қалуы мүмкін.", questions: [0, 1, 2, 3] },
         { title: "Мектеп өзін қалай басқарады", note: "Жоспар, ережелер және кері байланыс.", questions: [4, 5, 6] },
         { title: "Оқыту", note: "Бағдарлама және бағалау.", questions: [7, 8] },
-        { title: "Дәлелдемелер", note: "Мектеп өзі туралы не көрсете алады.", questions: [9] }
+        { title: "Стандарттармен тәжірибе", note: "Мектеп өз жұмысын немен салыстырып көрді.", questions: [9] }
       ],
       questions: [
         { id: "licence", stop: true, title: "Лицензия және ата-анаға берілген уәде",
@@ -225,10 +229,12 @@
           text: "Бүкіл мектепке ортақ бағалау ережесі бар ма? Үлгерім деректерін шешім қабылдауға пайдаланасыз ба: жекелеген оқушыларға қолдау, бағдарламаны өзгерту?",
           why: "Акредиттеу оқушылардың қалай білім алатынына қарайды. Мектеп мұны қалай білетінін және алынған деректермен не істейтінін көрсетуі керек.",
           step: "Бағалау ережесін жазып, биыл деректерге сүйеніп қабылданған бір шешімнің мысалын табыңыз." },
-        { id: "evidence", stop: false, title: "Өзін-өзі бағалау және дәлелдемелер",
-          text: "Мектеп таңдалған ұйымның стандарттары бойынша өзін-өзі бағалаудан өтті ме? Әр стандарт бойынша дәлелдеме көрсете ала ма: құжат, дерек, тәжірибеден мысал?",
-          why: "Акредиттеу процесі өзін-өзі бағалауға негізделеді. Бағалаушылар мектептің өзі туралы жазғанын тексеруге келеді және дәлелдеме іздейді.",
-          step: "Таңдалған ұйымның стандарттарын оның сайтынан алып, әрқайсысына бір дәлелдеме немесе «жоқ» деген белгі жазыңыз." }
+        { id: "standards", stop: false, title: "Стандарттармен тәжірибе",
+          text: "Мектеп өз жұмысын осыған дейін қандай стандарттармен салыстырып көрді?",
+          options: [["Халықаралық стандарттар (CIS, WASC, Cambridge, IB немесе ұқсас): байқап көрдік немесе қолданамыз", 2], ["Ұлттық талаптар немесе мектептің ішкі ережелері", 1], ["Ешқандай немесе білмеймін", 0]],
+          short: { 2: "халықаралық стандарттар", 1: "ұлттық немесе ішкі ережелер", 0: "ешқандай" },
+          why: "Акредиттеу таңдалған ұйымның стандарттары бойынша өзін-өзі бағалаудан басталады. Өзін сырттағы стандарттармен салыстырып көрген мектепке өзін-өзі бағалауды жазу да, дәлелдеме жинау да оңайырақ: ондай стандарттардың қалай құрылғанын және олардан не күтілетінін біледі.",
+          step: "Өзіңіз қарап жүрген ұйымды таңдап, оның стандарттарын сайтынан алыңыз да, бір бөлімін қарап шығыңыз: нені көрсете аласыз, нені көрсете алмайсыз." }
       ],
       options: [["Иә, мұны көрсете аламыз", 2], ["Ішінара: бар, бірақ барлық жерде емес немесе қағазда жоқ", 1], ["Жоқ немесе білмеймін", 0]],
       answerShort: { 2: "иә", 1: "ішінара", 0: "жоқ" },

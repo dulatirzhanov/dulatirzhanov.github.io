@@ -33,7 +33,7 @@
     const q = questions[index];
     const name = `q${index + 1}`;
     const mark = q.stop ? `<span class="check-stop">${t.stopMark}</span>` : "";
-    const options = t.options.map(([label, value]) => `<label class="check-option"><input type="radio" name="${name}" value="${value}"><span>${escapeHtml(label)}</span></label>`).join("");
+    const options = (q.options || t.options).map(([label, value]) => `<label class="check-option"><input type="radio" name="${name}" value="${value}"><span>${escapeHtml(label)}</span></label>`).join("");
     return `<fieldset class="check-q${q.stop ? " is-stop" : ""}" id="${q.id}"><legend><b>${index + 1}.</b> ${escapeHtml(q.title)}${mark}</legend><p class="check-text">${escapeHtml(q.text)}</p><details class="audit-example"><summary>${t.whyLabel}</summary><p>${escapeHtml(q.why)}</p></details><div class="check-options">${options}</div></fieldset>`;
   }
 
@@ -114,14 +114,14 @@
     resultBox.dataset.level = String(level);
     const items = gaps(values);
     document.getElementById("stepsList").innerHTML = items.length
-      ? items.map(item => `<li${item.q.stop && item.value === 0 ? ' class="is-stop"' : ""}><b>${escapeHtml(item.q.title)}</b> <span class="check-answer">(${t.answerShort[item.value]})</span><span>${escapeHtml(item.q.step)}</span></li>`).join("")
+      ? items.map(item => `<li${item.q.stop && item.value === 0 ? ' class="is-stop"' : ""}><b>${escapeHtml(item.q.title)}</b> <span class="check-answer">(${(item.q.short || t.answerShort)[item.value]})</span><span>${escapeHtml(item.q.step)}</span></li>`).join("")
       : `<li class="is-clear"><span>${escapeHtml(t.allClear)}</span></li>`;
     renderPrint(values, score, level);
     return { score, level };
   }
 
   function renderPrint(values, score, level) {
-    const rows = questions.map((q, index) => `<tr><th scope="row">${index + 1}. ${escapeHtml(q.title)}</th><td>${values[index] === null ? "" : t.answerShort[values[index]]}</td></tr>`).join("");
+    const rows = questions.map((q, index) => `<tr><th scope="row">${index + 1}. ${escapeHtml(q.title)}</th><td>${values[index] === null ? "" : (q.short || t.answerShort)[values[index]]}</td></tr>`).join("");
     const steps = gaps(values).map(item => `<li><b>${escapeHtml(item.q.title)}.</b> ${escapeHtml(item.q.step)}</li>`).join("");
     const who = contact.value.trim();
     document.getElementById("checkPrint").innerHTML = `<header class="cp-head"><p class="cp-side">dulatedu.com · ${escapeHtml(formatDate(new Date()))}</p><p class="cp-title">${t.title}</p><p class="cp-sub">${t.eyebrow}${who ? " · " + escapeHtml(who) : ""}</p></header>
@@ -196,7 +196,7 @@
   function reportText() {
     const values = answers();
     const { score, level } = evaluate(values);
-    const lines = questions.map((q, index) => `${index + 1}. ${q.title}: ${values[index] === null ? "" : t.answerShort[values[index]]}`);
+    const lines = questions.map((q, index) => `${index + 1}. ${q.title}: ${values[index] === null ? "" : (q.short || t.answerShort)[values[index]]}`);
     return [t.reportTitle, formatDate(new Date()), "", `${t.reportResult}: ${t.levels[level].name}, ${t.scoreLine(score, MAX)}`, "", ...lines, "", `${t.reportContact}: ${contact.value.trim()}`, "", t.source].join("\n");
   }
 
