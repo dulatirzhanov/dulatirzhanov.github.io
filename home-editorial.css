@@ -142,6 +142,39 @@ body.home-page h1 {
 }
 .home-page .muted b { font-weight: 700; color: var(--e-ink); }
 
+/* --- Кнопка самопроверки под слоганом: та же черная прямоугольная, что «Написать» --- */
+.home-page .check-cta {
+  grid-column: 1;
+  grid-row: 5;
+  align-self: start;
+  margin: 28px 0 0;
+}
+.home-page .check-cta-btn {
+  display: inline-block;
+  padding: 15px 28px;
+  border: 1px solid var(--e-ink);
+  background: var(--e-ink);
+  color: var(--e-on-ink);
+  font: 700 13px/1.2 var(--e-sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.home-page .check-cta-btn:hover,
+.home-page .check-cta-btn:focus-visible {
+  background: var(--e-red);
+  border-color: var(--e-red);
+  color: var(--e-on-ink);
+  text-decoration: none;
+}
+.home-page .check-cta-btn:focus-visible { outline: 2px solid var(--e-red); outline-offset: 3px; }
+.home-page .check-cta-note {
+  margin: 10px 0 0;
+  font: 400 14px/1.45 var(--e-sans);
+  color: var(--e-muted);
+}
+
 /* --- Три анонса: красная рубрика, название антиквой, линейки между колонками --- */
 .home-page .proof-grid {
   grid-column: 1 / -1;
@@ -432,16 +465,18 @@ body.home-page .bio > .bio-heading strong {
   body.home-page h1 { grid-row: 4; margin: 22px 0 0; font-size: clamp(40px, 12.5vw, 52px); }
   .home-page .tagline { grid-row: 5; margin-top: 20px; padding-top: 16px; font-size: 21px; }
   .home-page .muted { grid-row: 6; }
-  .home-page .proof-grid { grid-row: 7; grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+  .home-page .check-cta { grid-row: 7; margin-top: 24px; }
+  .home-page .check-cta-btn { display: block; text-align: center; min-height: 44px; }
+  .home-page .proof-grid { grid-row: 8; grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
   .home-page .proof-grid .proof-card,
   .home-page .proof-grid .proof-card:first-child,
   .home-page .proof-grid .proof-card:last-child { padding: 18px 0 20px; border-left: 0; border-top: 1px solid var(--e-rule); }
   .home-page .proof-grid .proof-card:first-child { border-top: 0; }
   .home-page .proof-grid .proof-card strong { font-size: 22px; }
-  .home-page .bio { grid-row: 8; margin-top: 40px; }
+  .home-page .bio { grid-row: 9; margin-top: 40px; }
   body.home-page .bio p,
   .home-page .bio .bio-list li { font-size: 18px; }
-  .home-page .site-footer { grid-row: 9; margin-top: 48px; }
+  .home-page .site-footer { grid-row: 10; margin-top: 48px; }
   .home-page .modal { padding: 28px 22px 22px; }
   .home-page .modal h2 { font-size: 30px; }
 }
