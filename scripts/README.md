@@ -10,3 +10,7 @@ The builder renders the existing browser templates in an isolated Node VM and ca
 The old `case.html?id=...` and `topic.html?id=...` addresses redirect to the matching static page and retain the hash. They remain excluded from search; the static pages and library indexes are indexable. Preview images use the existing `/og-image.jpg`.
 
 When removing or renaming a case/topic ID, remove its previously generated HTML in both languages as well. Do not edit generated detail pages directly.
+
+# Home page styles
+
+After editing `home-editorial.css`, run `node scripts/inline-home-css.mjs` and include the three regenerated HTML files in the same commit. The script inlines the same rules in each page at the original stylesheet’s position.
