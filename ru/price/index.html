@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Цены на услуги | Дулат Иржанов</title>
+<meta name="description" content="Страница по паролю. Пароль я отправляю лично.">
+<meta property="og:title" content="Цены на услуги | Дулат Иржанов">
+<meta property="og:description" content="Страница по паролю. Пароль я отправляю лично.">
+<meta property="og:image" content="https://dulatedu.com/og-image.jpg?v=2">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script src="/theme.js?v=1"></script>
+<script src="/analytics.js?v=2"></script>
+<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/theme.css?v=2">
+<link rel="stylesheet" href="/editorial-base.css?v=4">
+<link rel="stylesheet" href="/tools/tools.css?v=7">
+<link rel="stylesheet" href="/tools/tools-editorial.css?v=7">
+<style>
+/* Каркас, ширина, отступы и размер заголовка берутся из tools.css и tools-editorial.css, как у самопроверки /tools/ru/readiness-check.html.
+   Оформление разделов и цен возвращено к первой версии страницы (сайт PR #9, 13.12.2026). */
+.audit-view .tool-nav{min-height:32px}
+/* Надзаголовка нет, поэтому заголовок опущен на его высоту (14 px строка + 14 px отступ): стоит там же, где на самопроверке. */
+.audit-view .tool-hero h1{margin-top:28px}
+#out section{border-top:1px solid var(--e-ink);padding:22px 0 14px}
+#out h2{margin:0 0 12px;font-family:var(--e-serif);font-weight:400;font-variation-settings:"opsz" 36;font-size:clamp(22px,2.6vw,28px);line-height:1.2;color:var(--e-ink)}
+#out p,#out li{max-width:44em;margin:0 0 8px;font:400 16px/1.5 var(--e-sans);color:var(--e-ink-2)}
+#out p.tool-lede{max-width:34em;margin:0 0 28px;font-family:var(--e-serif);font-style:italic;font-variation-settings:"opsz" 24;font-size:clamp(19px,2.4vw,23px);line-height:1.4}
+#out ul{margin:0 0 8px;padding-left:20px}#out li{margin:0 0 4px}
+#out .k{margin:16px 0 6px;font:700 12px/1.2 var(--e-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--e-red-ink)}
+#out .scope{margin:0 0 28px;padding-left:14px;border-left:2px solid var(--e-rule);color:var(--e-muted);font-size:15px}
+#out .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;max-width:44em;padding:8px 0;border-bottom:1px solid var(--e-rule);font:400 15px/1.3 var(--e-sans);color:var(--e-muted)}
+#out .row b{font-family:var(--e-serif);font-weight:300;font-variation-settings:"opsz" 48;font-size:26px;color:var(--e-ink)}
+#out .row s{margin-left:8px;font-size:15px;color:var(--e-muted)}
+#out footer{margin-top:28px;padding-top:18px;border-top:5px solid var(--e-red)}
+#out footer p{font-size:17px}
+#out .cta-btn{display:inline-block;margin:8px 0 4px;padding:15px 28px;border:1px solid var(--e-ink);background:var(--e-ink);color:var(--e-on-ink);font:700 13px/1.2 var(--e-sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+#out .cta-btn:hover,#out .cta-btn:focus-visible{background:var(--e-red);border-color:var(--e-red);color:var(--e-on-ink)}
+#out .self{margin-top:14px;color:var(--e-muted);font-size:15px}
+#gate .audit-field{max-width:420px;margin:0 0 12px}
+#gate input{width:100%;box-sizing:border-box}
+#err{min-height:1.4em;color:var(--e-muted);font:13px/1.4 var(--e-sans)}
+.tool-footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="tool-view audit-view">
+<nav class="tool-nav"><a href="/ru/">dulatedu.com</a></nav>
+<main>
+<header class="tool-hero"><h1>Цены на услуги</h1></header>
+<form id="gate">
+<p class="tool-lede">Эта страница открывается по паролю. Пароль я отправляю лично.</p>
+<div class="audit-field"><input id="pw" type="password" autocomplete="current-password" placeholder="Пароль" autofocus></div>
+<button class="button primary">Открыть</button>
+<p id="err"></p>
+</form>
+<div id="out"></div>
+</main>
+<footer class="tool-footer"><span>© 2026 Dulat Irzhanov</span><a href="/ru/">dulatedu.com</a><a href="https://www.linkedin.com/in/dulat-irzhanov/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/dulatedu/" target="_blank" rel="noopener noreferrer">Instagram</a></footer>
+</div>
+<script>
+var P={"s":"QbrT1YVa4LyyAwoW1mSYPg==","i":"JvIDnZtxYdkqMb6A","n":600000,"d":"p7hhlXUUPUv8sRFVv40KT+bspkPkABGJgbNmW/BcZ6+/X+AqSV9ltBp+Ii55JJDdhLxDQ8zD6yz3F/n9Ar6/Zi14nW6nE+/QMZVm2XC+36W/EqxgDzpPrMXs2p6UYEqfabINSeMinPdyEXXSOfC2/MYuNGktdFPtZDxq8gK13LtlZPs+Pw5ZsXiuFgsdSgVQ/iIeX5c5fsakSIyjrsRWqztdTbrToMW8EWeTlztYmnMmWdPJEDfLNLr+7kBgDAKNjuLHjPgJ3512apKElN7Cacy2gC12lidHMy9b682SW0qDbKFED2eUVIINK4Kdk6j1tSVYcrFkClW6y1GUWokfm85mFo8ovurtxUpqmUu1YF/NifHRQqE8UYbi5W9pRRLRehaxekDHulUyjCa4C0RZ0JQ6PsUWXL8cPTbYTrVUmqhv9/CPezLCasqDxSE8AKcsqEu5KLJsv7a1PSMiJehPeY9Rdg892wv5uT4EJB8BdiVKMlXzG3Y+VV+DHrHmQoEmpdyNeYq9T6IVGmM8AV0kB+0U9gY6Vql2Fj/9d8AL5RxthhjHwhA+6uFH3fa2Zn9uTnUNmDHKhjGvif+7LVVQTpxFA7cGGPqMEg6uYXBkYmoQPSV/rZTcv+1KhYjgocIcy5G5+dYQtU59+9GpW2RwHX4g/Dtn8uzUE5lfa4xqZB4m5wAVSxO+hI8jYGBGzQBD9HVYXcmVBO3w4EdU6JLsR+TpJnOG1cPv2HUu3wwg4LJ0aSKcsBWUqXGNjeBoNEy20rzMLkW8WGE7MKtOxDSto3dgargGb8pJK4HG0+tPhiV8TQjETrZwtIr+KIdC2As8As/k2zI4Hjsp1tlth/9Pr4I5LlxLDRI4bU+hLLdYNrBbsc7TteZWPoRFM4apVd8pdiKbkjIRMl3Q/hnE4JfENm46aIBFHfUJiWPk4+rsxlYxDKoMX8iHkQLacCYjKOIcQ94GVGOuQe1nPhBxTLk9gN9fYSuHtvc+nE3U75Z+nJzKUnJAm+Zr/8REMy3ADMscbHxjFEP0WGCG6faHgzYC6eCBMvLwpbTgq+JfleD4h5hPV/JUN2+rnVaIPybwebqs8HFJ65frFTIMW+9EFhn6H9nQBMjdt3LIatWIuux9owU024RU41sTjTfJWZoG2w3oJ8eR73RE5d2GBVFr2TY/42cSle47dV39hR9FJ59NFrH2xVJanyRnZhvwnrwtnbRzKgp+N8ZbKbKlwzsxg935BdJodWUxr/cFW7F8ZGf1v8kbnskIAZ7tvoqDZAVxZBWNn7XgCUQglDVlJApGzcnFiYuqfW18Lx+cqGXrQnAp6pgkr4+2jxMgmGydrc6wOGJIjmXXKMW29f0QlyxFND3FVQOzWjfYGyiiDpQV7xMxInr+WUOpKz8r4xmDL6s2GPgFjOtvHahUCDxFdh2pB/QStIslyBAxyXFEPGH8s2c3JDYAI+4IdwH3C6xyeIL06521JfdvG/eMUOBMX954upv3yzpd9VQNOn+Qxo75zBdKYHvfXoETBYdo4FBTD8lmwHhu7KPGs3K6IAJb6ln+rIWBykl3SMGCaglkc132Icxdqfcm40kPvqXIpNAlbpM9UlUz6WQEzvK68jeh1vrwlmJUbtYxn/IADqrj1aG71tJyDJsC463bsPAqvWA8DyjsyI57ie+LbO3ZrkfOqwW8F9Ce9z3cyrp4uYLwxjSPX7EBSh3Qh9Agl6mapYs0qfEFf5EsKyL84lx43WioJEMTI67pGyIoIrAmEia3Y/qvlgMmolr9C8TnIgKm+URU4vdfEf7KZUrQfl+q4RgNTdP599sp4nPu/pM0Xg002IsJzWgje7Rb8G3dL+iKpeuZK3hZRHRjC3qqIdOiJ0KXq5yck/jCWzPeqoz73TTNPWPZ6l+xz+i34sXSeMhB2ohB37mkKkHjArlxxN+VNkPuFi2zlmJzsbcnWkyhv9aOz1MBPt99YR9NcPzJ5llW1wj610k9pZMVwcwhLfGcJNaIqxRFCK3KSiASF6CkimAXIxZQ0jyTljgRA+ePb+jEu/G3vj6rXgtBO6iNLVBmZtxNeWB6oqFVm4R6U+mQcNV3pucq75c+pnq0+8MMJE/yayA1n4h6HW7yvtpCR7LXKkSTXyyMBb8HKOin3k+T6refGb2CoOpQ9lQsoxK4od6zeVKzo8CAAvoNXaNzJJ0kuSSmB94X1WUTtXYQPbnt00rSNRMR5KV9DfzPMrq7PEU2k4NTR/oTdRkP5R1uHaJlceMKM7YfDlOMuGU0hRU+JKWWPhgb7i57V4lTqrEQO5JRnVLdVlq+aSFynAW8SBrhzY0IemnikXH5/ee9ce5lpqqd46BGuI8xQSz+4Zps3JfTn9l0moWzfQWI458Oskatxs3kbxpbGEzj4rCC4wCl+pLt83hNf69S17KR512geJ4jafgiwyzvOEwvpDxaO4LfYNbXUsbFZI18K5tjrjjJW8ZhEb01mTM0+NUhsVPcNjZCmzfLac+GGs59BW5ts5fUAmV0PGZvDNSX/8c5rYnioGGZAPxwIdxwc/iE1l0gn5GMfGz9f8slSxs6tWLaC/L4YXECUzXvIszrc8M/oQCeKnaThJOS0ZhufJ3vJ1OCusbDs1KqUjbVzZeeK8xFw6gU2xp5VDJRZhTm94EKb/I3HHqyIZhNCi4429tsxCoHtRufL9EmMjQbRoUM26m+PBsLX2nI/pInI0fu3WhqWVXDtjqVqpUF+ZQ7ds4cV1xBKBoMBkmV/5L6RjJ+Qs9OkWaHlL0x101n9JkOZmG+YxQFDJNiQ7dUcEP4FhTh+y3J2s8VMKq9aazjCq2lcs5Gy3RlSCqba72nje+KBuG7B/FsLS6d/ngJ0YF9YWnH2mg33XMQ7de6eixgc0rGaYP3b8hT2z21iRX4EPyEcm4T/rn3NB0PreGJ1TcDGslLuIt7vnYY9CyncJtCPHlda9aRvO222KXQQXrphcnrjTZXZKZZcnDFHltGIGDdFxsaD3z85HInBx9kfJWq3uTqOuRgf8tSi446v91mxYBnz6e4ffJH2vGtcD0t6dohKCtsSdnRp+MCU9gIm6jdAOi014j3y17wx9BdDARf4AFxIpGrq9aHDXVu/1T9cUELWqry9wv+EIFLxjYnfuwatn2mjuvv7uNUgNqc1cunGkCxsdAZqKeacBYpPfb4Q24yZh0Ba0xzzaS9jGrb+UjepdmP11+14Fn4VwAo6xt3wo88drubov3EBEBAHjGz21osFWVqgd2SrJsHnAG6nf8FqtrFpiR6q7A8E15L06QBwAaJEG0rI7InMYHCLHAPEC4nDBrVugTY2nGGeGKs7yn0E9WeW15EYwOnD92sBOQCjzfmIx08fX/RASywliFvWSQj0L/7kLguA/Tm0Wh2/P60MbKF0YSE38K26UAkBICP5gM+os7CeQNErX6V+OCcqMignkRYqHXuzqnEUUUPOpv7CAbcNdslQRiWSMLy395ew+VFTNeBuGvKmNx5U3qiXVA9SjbT8QNZT5TpaO8s6Z9F9RLJ9kiutqn+tzEaRImaoeitp1b0MztJugLnnnn09+AoOmSQkRpslcTrzK8M4WbCJlj5Hbobja3kWbuO+3u3+KsZJIGbjaGZjnSdqbGPQCnWafoVfFIoV/BxwUp+CnhyyvM6M4mFCgFb0I/WShgKMdbz82QETW8caJ1OWcoy1hxEmhBNR2vw2bXs9sXb1BIawTpRwwTY39klWKeKdqoRb94T81+qz9GbJ3mosuYivB8iWsMUpcXQIy8tlRLC486jN6pO0VDjAeVuBq2TR91DMbBKxCRsb7OteYHlMxs2tZKgEpdeN168icR5YdwNn0huufbww120nstzD6znri0UgOWqSgM8+RuEYZOqGh17YpJ6Haej6AxF68IJeCBHlPu/AxG+T3BwqHwSdyTI0S6L9ZmDRtjB11TxSD6Y7kSmELU90NHvTRRTG3m1vZTutTmPX8s6Yhr4U6QoyKAIsDz4RlxOSMuqW6lmcjOtoWR+ViBHqojrCNRk8BayhWfiwMU64tpDbSFqc/PWDADaePeYbD2LtKl/+YQ+Zn87ndqPngyaXDv1YsWTR0E25GC9v5Pestc+aTyOdf2g22/PbYDJ1pdogkEwM4UYvdT8qeZiM6YNyj58Y7vCtk+Gu4RyATgfbHJyRRxDNxwYLsFg8m9EJazEn/0owrOUREpovAMbgkU8QjyEpHi7sh/iBjushYg3FBlMmOjhcmQwtd03nLgegGSvbNreuMyEPNdUQglLM/Ro3hyXafzqAJ0mKfjmd+ni3euHC0E3gCZmdQr+s+PuccGnzVGvKKTjVKdLF1jb/6xA8a/tQmB/lUMjzKltxvr56BoqaEyDRWP9VgE9oj0zVxbYJgeWbGfsf4fshj00KUbHBL+tDy9s25AVxAI3x3J9B9z3vvVZC2oU0nBNrp5cu6qu5gom2LKurq/IwuFSUt4lQ92IJyiGDNnGguidRc4pCDdtvwXlflXtj+AO5usZXxk7fnWoKgb1zzKj4NrY6hLytTpwtqM61eJLW3kj5prI27hYMbpDkkVvBfPYzBdgqdwpCwTXukqFs6KtTa5GCKS/YpXFzAO7I308KJowanCpiMkMGyrB1YVASa4Zz2eKHuWpFtBVqzVg7ujkOC7KFy/JG05gvh21I1QuDw/UK/yop5K01Z0AHtY8UoUXx2eJaYekrnDvfhcY32E8Qj8Rq9wZYNYLY8vhhphSiAsdoP28eHlDdWzhsOpfOws0tCPrs4bmB/qfEjGtzm0OZ+G7KaK3wHYoojBnvVSh6JtZwVlRAY1hmg1D0dF3XpJFLgtsQyUEUPmC/a3N+WIIDd+6oEUx5+wVRqNL6SucwKlRpdL3H028mpiAvAhE1vtPVaGmfcjHmensOb4JFgu1bUVXqmPyl8NLYbK1WkY1aieir3tzIOQan7qKJ3CQLNHKILKnvGoaxzG19rA9ietbVetUmJuyKN0yvA8FcyxA6ls7mCCPInRjVhmYTqMMVZe58ylJRhrHtWZaoU3G6ezVVJdRirJS2ydiPDszT8Vt+mPq6uFNSLqmHqb52aTHb0WWibbglhnxBLVM4t7N0QMurILB8TeXdNtvJ0hHIahz/rfQdIAlMEPBP++hKDl80jgS2sY56gfKifafriF+D3YXnuXGW9U1zBm0eAvq5KV9viJaqC0m4NTmNszMQSJl2IDsEU0GNFNNg2XvZ2jG57+f0dkNfK4/NPTOGMGgu+MC4+Y1QS4zKNJWqjIoI4UC/C3RewAUdWQ5NwD9RGBwk3SPlXAanyG5xzFBLbokMevzpZ9It/5+jk15rUUFdKBexeNsNopa6hreo1PeFfNKGec8Puj97aSKqC8rhs0MO4b2vastMUNooMr7ys2hMEXjtn2H2bt6lqRNopRtosmG/uLdX5d2cXfSz21vApp7gKDQmojVg5WrMdWLcSCZmdjQIJ+9r5+f7KX7cr7LxAurIsNKlN8yYa/p/cIWxSYKD+mW3QMhkrofN8jtHtwA/ZdoYaPFAWa3cU+3TJyJKEZiGUXZsowDyoSKlYnhapi4xLXASVagMWcL7sMjblCV+qjiNR37kjoy30ftNLE81yo6stUD3g/xJQ5QFKux1E22cVbwrYxnvsJkIvUHrT8DLdScvXcpSKHyw703LckJKx7wn7D9OaNdZyY66CA1QkDp92eGJKkrgSDgNHWFPTPP3Mv5+f5QsUpwxtYS36oez3JZ8/JobIDS6UZvnpcPCNzYB39FtwIo/jWLoyrUd8umexVh32f62sku2yvwiC0nn+DMXQvUWAzt0gZrwYimQdYIxZiiUjOlIjSNxQ6kLsMZqoGONTu1E1aT/J9FdivdhL+JkrRTBwIvnVdZgtBAjS8BfdEwuLEWi3llBdSMipyqxIA57N70x7afRUdVCOEF3c+yUdfoq6eSHx54chlpGoZMCYOdE2nQCKwOSIQqDCIYmjHIzD8ihziuJ2gJLHrMRXqBQUBeI/V8D6K57FpF5BAIeZ7OT7hFD6fIFneEeEglpZw7L8ZJLBpXksgwOs/LmOyFCwDiY0pTJdO9lHQNzgI5E8NazqydMU2jE2vmMRiVVdtixWHVAQ3+JfmqsirQXNsgY/c4Aj7BiPVuzB8vm0G5nfi99jXE4ENXFJ1v2zXtYm8mIBNYRONSNqIF5DefJQwUqk8e1+DwAt8sbX8eJFSsnmmI7nmK6ZsDSotFGabz9gUnbpprQZo72vk0axRp4v2LD3xm64+C2NHf84fI4we6QCbyQ/KJ//upPmb1I8Gyq4wfI5BKTOuY0e7vQANE74hqml8ihGCkRVb3OQHGDomOMAb+S68NWfku6jEMNaWS+OW+UCj2zWO55SLhrTrnUXIcWe0AP0pHil9muAHJMt6f97ZHwrePxbqKbsGVQ5WMzbnFBebTTRkTIs3l4JcjwTHc0wD6yJOGTfmz4IyXvANbxi+/yBOX1s1rBKlOHVIcXrmSMZBRHvZbXzL6krmdWwGvtpyHebcA8tRsEMLhwfmAGAYG74UzecD3D4R+yaxWoPYZmtmq6KhJRBqW5d2DKmzkEDPrIE/a33sA7kikgePSW/+/7MOwTbXJVdDIMeSwzn8MIsN3KQkcyHW46sPDYaLMezt8HywoeKV3OF/tBQoNfr7H7S8UbRIEbO/pQ+aGgQk+zQQ7kRpSAfsAB0zzJ37BCYGFs3H7S4H4hR0Y7pKbUg6yq/mh/xOhYqodurwWrWgqs/Z7P/J9qQOkTCcVxJBXoFoqad7grDU0vkSNXnqfcXZkJ2v7d90kjQnRWYezWAG50nkPDz5NSiUTcZWfNruBhag9+1n0PbMGQm+5QXiB512I3Jdd7efSdNbZP6k6OM0SDqt3ig/9qxDvC8dPgAxVTGkTBDXFPvv2DXriGlKZU5LaFgNFmbPl6uy6CkzPwytxhxV5BNiC/3KPH2MQTjtkQweYbeDMrSgYOoxdJgC/sv7bELuaWhhHm7OGAUcP5g1x2HMCSeVo/HxhHoMcjZVtexVA3xGxoybWb3uuAAAqjKx4iZbp5BIYfN1Pl53+zUrSJtQJk1dUUbkdzEYyIzWyNBfowQwyUgurvkdJlMTqzBOTGnod/JhJBqNj6NNGXMJ6X6d9cXJAzk1A+3kFtn+52mAP6ga6ey1gSpp2f/0bJEQkvIAjhix2tjysgoO+EwnHwMJRAVUt8MR/uJdSa8zHLPzkYOy2GL++wF0nrW6bodwsGbP996eibqnnzyRHvp+acjzD0YIZbdpM1VNp4SNmFb6zjjaqJt+AbdlqkyleICSQIQpSsklXKBTIYXoqqt6lDtBWIFaxRD26Co0p4SlFCMPyrlaHZq7+J6X7XBCdVoVM6FM+4GrW1IQGRfNbyehOem/egPBloDPPR2A4Bzaa9KZvFCNgxdIb62MgZnQ3IFQ5J9abpoQt/SGhnCWY6b8SCjdAOprQbUaeKNRxOKsIogUSfSZUZIXAoda/Ht0OcbUGx4Fk4BLvgO4zwuisEKyzIOl6NFbeRtWNWXtcu8hSg8La3n5nwWwVUhSZbOO41r+B8hETIzZAKThWal0duBAQHcS9yDdXeVgMZAXCn+Keew0+6p0m1vZ0G65HutLPOyGY9zVUkWpTyps+hHGjK+utj+R4YX/ToNpw+xsg7tbWmQpdYcXnWgj+3b0gqGZwNMJKuLI58gtwUM6tgs6QTFaRdz0s124="};
+function u(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+document.getElementById('gate').onsubmit=async function(e){e.preventDefault();var err=document.getElementById('err');err.textContent='Проверяю…';
+try{var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveKey']);
+k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(P.s),iterations:P.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+var t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(P.i)},k,u(P.d)));
+document.getElementById('gate').remove();document.getElementById('out').innerHTML=t;}catch(x){err.textContent='Пароль не подошел.';}};
+</script>
+</body>
+</html>
