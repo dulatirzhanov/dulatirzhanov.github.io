@@ -1,15 +1,16 @@
 const filterButtons = document.querySelectorAll('[data-language-filter]');
 const postCards = document.querySelectorAll('.post-card[data-languages]');
 
+// Пересказ показываем на языке посетителя (его определяет navigation.js), два других языка остаются в сноске
+const summaryLang = ['ru', 'kz'].includes(document.documentElement.dataset.blogLang) ? document.documentElement.dataset.blogLang : 'en';
+const noteLangs = ['en', 'kz', 'ru'].filter((lang) => lang !== summaryLang);
+const toHtmlLang = (lang) => (lang === 'kz' ? 'kk' : lang);
+
 function buildSummary(summary, index, content) {
   const tooltipId = `summary-post-${index + 1}-tooltip`;
   const text = document.createElement('span');
   const tooltip = document.createElement('div');
   const closeButton = document.createElement('button');
-  const kz = document.createElement('p');
-  const ru = document.createElement('p');
-  const kzLabel = document.createElement('strong');
-  const ruLabel = document.createElement('strong');
 
   summary.className = 'post-summary';
   summary.tabIndex = 0;
@@ -19,7 +20,8 @@ function buildSummary(summary, index, content) {
   summary.innerHTML = '';
 
   text.className = 'summary-text';
-  text.textContent = content.en;
+  text.lang = toHtmlLang(summaryLang);
+  text.textContent = content[summaryLang];
 
   tooltip.className = 'summary-tooltip';
   tooltip.id = tooltipId;
@@ -30,13 +32,16 @@ function buildSummary(summary, index, content) {
   closeButton.setAttribute('aria-label', 'Close translation tooltip');
   closeButton.textContent = '×';
 
-  kzLabel.textContent = 'KZ:';
-  kz.append(kzLabel, ` ${content.kz}`);
+  const notes = noteLangs.map((lang) => {
+    const note = document.createElement('p');
+    const label = document.createElement('strong');
+    label.textContent = `${lang.toUpperCase()}:`;
+    note.lang = toHtmlLang(lang);
+    note.append(label, ` ${content[lang]}`);
+    return note;
+  });
 
-  ruLabel.textContent = 'RU:';
-  ru.append(ruLabel, ` ${content.ru}`);
-
-  tooltip.append(closeButton, kz, ru);
+  tooltip.append(closeButton, ...notes);
   summary.append(text, tooltip);
 }
 

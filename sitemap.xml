@@ -33,6 +33,18 @@
     <loc>https://dulatedu.com/sources/kz/</loc>
     <lastmod>2026-10-20</lastmod>
   </url>
+  <url>
+    <loc>https://dulatedu.com/tools/ru/readiness-check.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://dulatedu.com/tools/kz/readiness-check.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://dulatedu.com/tools/en/readiness-check.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
   <!-- build-pages:start -->
   <url><loc>https://dulatedu.com/sim/ru/case-001.html</loc></url>
   <url><loc>https://dulatedu.com/sim/ru/case-002.html</loc></url>

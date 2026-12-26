@@ -1,10 +1,16 @@
 (function () {
-  // Меняется только язык навигации и блока контакта; сами публикации остаются на языке оригинала.
+  // Меняется язык навигации, шапки, фильтра и блока контакта; заголовки публикаций остаются на языке оригинала.
   const KEY = 'blogHomeLanguage';
   const labels = {
     en: ['/', 'Home', 'Get in touch', 'Blog', 'Path', 'First conversation', 'The first conversation is free. A simple question is reason enough to write.', 'School questionnaire'],
     ru: ['/ru/', 'Главная', 'Написать', 'Блог', 'Путь', 'Первый разговор', 'Первый разговор бесплатный. Можно написать с простым вопросом.', 'Анкета школы'],
     kz: ['/kz/', 'Басты бет', 'Хабарласу', 'Блог', 'Жол', 'Алғашқы әңгіме', 'Алғашқы әңгіме тегін. Қарапайым сұрақпен де хабарласуға болады.', 'Мектеп сауалнамасы']
+  };
+
+  const intro = {
+    en: ['Dulat Irzhanov: Field Notes', 'Selected field notes on school leadership, accreditation, and institutional decision-making. Each card opens the full publication and keeps a short editorial summary here.', 'Filter by publication language, or return to the full archive.', 'All'],
+    ru: ['Дулат Иржанов: заметки из практики', 'Заметки об управлении школой, аккредитации и о том, как в школах принимают решения. Каждая карточка коротко пересказывает публикацию и ведет на полный текст.', 'Выберите язык публикации или вернитесь ко всему списку.', 'Все'],
+    kz: ['Дулат Бауыржанұлы: тәжірибеден жазбалар', 'Мектепті басқару, акредиттеу және мектепте шешім қалай қабылданатыны туралы жазбалар. Әр карточкада жарияланымның қысқаша мазмұны мен толық мәтінге сілтеме бар.', 'Жарияланым тілін таңдаңыз немесе толық тізімге оралыңыз.', 'Барлығы']
   };
 
   function fromReferrer() {
@@ -37,6 +43,7 @@
   }
 
   const [home, back, contact, current, path, title, text, questionnaire] = labels[lang];
+  const [heading, lead, filterNote, filterAll] = intro[lang];
   const htmlLang = lang === 'kz' ? 'kk' : lang;
   document.documentElement.dataset.blogLang = lang;
 
@@ -44,6 +51,11 @@
     ['#blogHome', el => { el.href = home; el.textContent = back; }],
     ['#blogCurrent', el => { el.textContent = current; }],
     ['.crumbs', el => { el.setAttribute('aria-label', path); el.lang = htmlLang; }],
+    ['.blog-page > header .section-rubric', el => { el.textContent = current; el.lang = htmlLang; }],
+    ['.blog-page > header h1', el => { el.textContent = heading; el.lang = htmlLang; }],
+    ['.intro', el => { el.textContent = lead; el.lang = htmlLang; }],
+    ['.filter-note', el => { el.textContent = filterNote; el.lang = htmlLang; }],
+    ['[data-language-filter="all"]', el => { el.textContent = filterAll; el.lang = htmlLang; }],
     ['.contact-block', el => { el.lang = htmlLang; }],
     ['#contact-heading', el => { el.textContent = title; }],
     ['#blogContactText', el => { el.textContent = text; }],
