@@ -1,7 +1,7 @@
 const UI_STRINGS = {
   en: {
     contactTitle: "First conversation",
-    contactText: "The first conversation is free. A simple question is reason enough to write.",
+    contactText: "A simple question is reason enough to write.",
     contactWrite: "Get in touch",
     contactForm: "School questionnaire",
 
@@ -40,7 +40,7 @@ const UI_STRINGS = {
   },
   ru: {
     contactTitle: "Первый разговор",
-    contactText: "Первый разговор бесплатный. Можно написать с простым вопросом.",
+    contactText: "Можно написать и с простым вопросом.",
     contactWrite: "Написать",
     contactForm: "Анкета школы",
     collabTitle: "Кейсы можно писать вместе",
@@ -127,7 +127,7 @@ const UI_STRINGS = {
   },
   kk: {
     contactTitle: "Алғашқы әңгіме",
-    contactText: "Алғашқы әңгіме тегін. Қарапайым сұрақпен де хабарласуға болады.",
+    contactText: "Қарапайым сұрақпен де хабарласуға болады.",
     contactWrite: "Хабарласу",
     contactForm: "Мектеп сауалнамасы",
     collabTitle: "Кейстерді бірге жазуға болады",

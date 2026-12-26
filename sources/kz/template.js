@@ -45,7 +45,7 @@
   }
 
   function contactBlock() {
-    return '<section class="contact-block" aria-labelledby="contact-heading"><h2 id="contact-heading">Алғашқы әңгіме</h2><p>Алғашқы әңгіме тегін. Қарапайым сұрақпен де хабарласуға болады.</p><div class="contact-actions"><a class="contact-write" href="/kz/#contacts">Хабарласу</a><a href="/tools/kz/express-audit.html">Мектеп сауалнамасы</a></div></section>';
+    return '<section class="contact-block" aria-labelledby="contact-heading"><h2 id="contact-heading">Алғашқы әңгіме</h2><p>Қарапайым сұрақпен де хабарласуға болады.</p><div class="contact-actions"><a class="contact-write" href="/kz/#contacts">Хабарласу</a><a href="/tools/kz/express-audit.html">Мектеп сауалнамасы</a></div></section>';
   }
 
   function footer() {

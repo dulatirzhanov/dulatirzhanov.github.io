@@ -51,7 +51,7 @@
   }
 
   function contactBlock() {
-    return '<section class="contact-block" aria-labelledby="contact-heading"><h2 id="contact-heading">Первый разговор</h2><p>Первый разговор бесплатный. Можно написать с простым вопросом.</p><div class="contact-actions"><a class="contact-write" href="/ru/#contacts">Написать</a><a href="/tools/ru/express-audit.html">Анкета школы</a></div></section>';
+    return '<section class="contact-block" aria-labelledby="contact-heading"><h2 id="contact-heading">Первый разговор</h2><p>Можно написать и с простым вопросом.</p><div class="contact-actions"><a class="contact-write" href="/ru/#contacts">Написать</a><a href="/tools/ru/express-audit.html">Анкета школы</a></div></section>';
   }
 
   function footer() {
