@@ -41,13 +41,15 @@
 
   app.innerHTML = `<div class="tool-view audit-view check-view">
     <nav class="tool-nav"><a href="${homes[lang]}">dulatedu.com</a><span class="language-switch"><a href="${routes.kk}"${lang === "kk" ? ' aria-current="page"' : ""}>KZ</a><a href="${routes.en}"${lang === "en" ? ' aria-current="page"' : ""}>EN</a><a href="${routes.ru}"${lang === "ru" ? ' aria-current="page"' : ""}>RU</a></span></nav>
-    <main><header class="tool-hero"><div class="tool-eyebrow">${t.eyebrow}</div><h1>${t.title}</h1><p class="tool-lede">${t.short}</p></header>
+    <main><header class="tool-hero"><div class="tool-eyebrow">${t.eyebrow}</div><h1>${t.title}</h1><p class="tool-lede" id="checkShort">${t.short}</p></header>
     <form id="checkForm" novalidate>
+    <section class="check-resume" id="checkResume" hidden><h2 id="resumeTitle"></h2><p>${t.resumeText}</p>
+      <div class="audit-actions"><button type="button" class="button primary" id="resumeMain"></button><button type="button" class="button" id="resumeOther"></button></div>
+    </section>
     <section class="check-runner" id="checkRunner">
-      <p class="check-count" id="progressText" aria-live="polite"></p><div class="completion-bar"><span id="progressBar"></span></div>
-      <p class="audit-status" id="restoredNote" role="status" hidden>${t.restored}</p>
+      <p class="check-count"><span id="progressText" aria-live="polite"></span> <span class="check-hint" id="stepHint">${t.hint}</span></p><div class="completion-bar"><span id="progressBar"></span></div>
       <div class="check-list">${ORDER.map(questionBlock).join("")}</div>
-      <div class="check-nav"><button type="button" class="button quiet" id="stepBack">${t.back}</button><button type="button" class="button primary" id="stepNext">${t.next}</button></div>
+      <div class="check-nav"><button type="button" class="button quiet" id="stepBack">${t.back}</button><button type="button" class="button quiet" id="stepResult">${t.toResult}</button><button type="button" class="button primary" id="stepNext">${t.next}</button></div>
     </section>
     <section class="check-about" id="checkAbout"><p>${t.lede} ${t.metrics[1][1]}.</p><p class="privacy-note">${t.privacy}</p></section>
     <section class="check-result" id="checkResult" tabindex="-1" hidden aria-live="polite">
@@ -60,14 +62,14 @@
       <ol class="check-steps" id="stepsList"></ol>
       <p class="check-method">${t.method}</p>
       <p class="check-method">${t.disclaimer}</p>
-      <div class="audit-actions"><button type="button" class="button quiet" id="editAnswers">${t.edit}</button></div>
+      <div class="audit-actions"><button type="button" class="button quiet" id="editAnswers">${t.edit}</button><button type="button" class="button quiet" id="clearCheck">${t.again}</button></div>
     </section>
     <section class="audit-complete check-talk" id="checkTalk" hidden><div><h2>${t.talkTitle}</h2><p>${t.talkText}</p></div>
       <div class="audit-actions"><a class="button primary" id="bookCall" href="${CALENDLY}" target="_blank" rel="noopener noreferrer">${t.book}</a></div>
       <label class="audit-field check-contact"><span>${t.contactLabel}</span><span class="audit-hint">${t.contactHint}</span><input name="contact" autocomplete="off"></label>
       <div class="audit-actions"><button type="button" class="button" id="sendWhatsApp">${t.sendWhatsApp}</button><button type="button" class="button" id="sendEmail">${t.sendEmail}</button></div>
       <p class="audit-status" id="checkStatus" role="status" aria-live="polite" hidden></p>
-      <div class="audit-actions audit-actions-secondary"><button type="button" class="button" id="copyResult">${t.copy}</button><button type="button" class="button" id="printResult">${t.print}</button><button type="button" class="button quiet" id="clearCheck">${t.clear}</button></div>
+      <div class="audit-actions audit-actions-secondary"><button type="button" class="button" id="copyResult">${t.copy}</button><button type="button" class="button" id="printResult">${t.print}</button></div>
     </section></form>
     <section class="audit-print check-print print-only" id="checkPrint"></section>
     </main><footer class="tool-footer"><span>© 2026 Dulat Irzhanov</span><a href="${homes[lang]}">dulatedu.com</a></footer></div>`;
@@ -142,19 +144,40 @@
   const about = document.getElementById("checkAbout");
   const back = document.getElementById("stepBack");
   const next = document.getElementById("stepNext");
+  const toResult = document.getElementById("stepResult");
+  const resume = document.getElementById("checkResume");
+  const short = document.getElementById("checkShort");
   let position = 0;
 
   const isAnswered = place => answers()[ORDER[place]] !== null;
+  const firstEmpty = () => ORDER.findIndex((question, place) => !isAnswered(place));
+
+  // На странице всегда видно одно из трех: предложение продолжить, вопрос или результат.
+  function showOnly(view) {
+    resume.hidden = view !== "resume";
+    runner.hidden = view !== "question";
+    about.hidden = view !== "question" || position !== 0;
+    resultBox.hidden = view !== "result";
+    talkBox.hidden = view !== "result";
+    short.hidden = view !== "question";
+    if (view !== "result") status.hidden = true;
+  }
+
+  // Кнопка «назад» в браузере и жест на телефоне ведут к предыдущему вопросу, а не прочь со страницы.
+  function remember(state, replace) {
+    history[replace ? "replaceState" : "pushState"](state, "");
+  }
 
   // Один вопрос на экране. focus нужен после ответа: экранный диктор читает следующий вопрос.
   function showStep(place, focus) {
     position = place;
+    showOnly("question");
     const active = questions[ORDER[place]].id;
     form.querySelectorAll(".check-q").forEach(box => { box.hidden = box.id !== active; });
     document.getElementById("progressText").textContent = t.step(place + 1, total);
-    document.getElementById("progressBar").style.width = `${answers().filter(value => value !== null).length / total * 100}%`;
+    document.getElementById("progressBar").style.width = `${(place + (isAnswered(place) ? 1 : 0)) / total * 100}%`;
     back.hidden = place === 0;
-    about.hidden = place !== 0;
+    document.getElementById("stepHint").hidden = place !== 0;
     updateNext();
     if (focus) {
       document.getElementById(active).focus({ preventScroll: true });
@@ -165,15 +188,25 @@
   function updateNext() {
     next.hidden = !isAnswered(position);
     next.textContent = position === total - 1 ? t.showResult : t.next;
+    toResult.hidden = position === total - 1 || firstEmpty() !== -1;
   }
 
   function goNext() {
     if (!isAnswered(position)) return;
-    document.getElementById("restoredNote").hidden = true;
-    if (position < total - 1) { showStep(position + 1, true); return; }
-    const missing = ORDER.findIndex((question, place) => !isAnswered(place));
-    if (missing !== -1) showStep(missing, true);
-    else showResult(true);
+    if (position < total - 1) { openStep(position + 1); return; }
+    const missing = firstEmpty();
+    if (missing !== -1) openStep(missing);
+    else openResult();
+  }
+
+  function openStep(place, replace) {
+    remember({ view: "question", place }, replace);
+    showStep(place, true);
+  }
+
+  function openResult() {
+    remember({ view: "result" });
+    showResult(true);
   }
 
   function saveDraft() {
@@ -200,21 +233,36 @@
   // fresh: результат получен сейчас. При восстановлении черновика событие в счетчик не уходит.
   function showResult(fresh) {
     const { score, level } = renderResult();
-    runner.hidden = true;
-    about.hidden = true;
-    resultBox.hidden = false;
-    talkBox.hidden = false;
-    if (!fresh) return;
+    showOnly("result");
     resultBox.scrollIntoView({ block: "start" });
     resultBox.focus({ preventScroll: true });
-    track("readiness_check_result", { level, score });
+    if (fresh) track("readiness_check_result", { level, score });
   }
 
-  function hideResult() {
-    resultBox.hidden = true;
-    talkBox.hidden = true;
-    status.hidden = true;
-    runner.hidden = false;
+  // Человек вернулся с сохраненными ответами: сначала выбор, старый результат сам не открывается.
+  function showResume() {
+    const place = firstEmpty();
+    const done = place === -1;
+    const main = document.getElementById("resumeMain");
+    const other = document.getElementById("resumeOther");
+    showOnly("resume");
+    document.getElementById("resumeTitle").textContent = done ? t.resumeDone : t.resumePart(place + 1, total);
+    main.textContent = done ? t.again : t.goOn;
+    other.textContent = done ? t.seeResult : t.again;
+    const restart = () => { track("readiness_check_resume", { choice: "restart" }); clearAnswers(); openStep(0); };
+    const proceed = () => {
+      track("readiness_check_resume", { choice: done ? "result" : "continue" });
+      if (!done) { openStep(place); return; }
+      remember({ view: "result" });
+      showResult(false);
+    };
+    main.onclick = done ? restart : proceed;
+    other.onclick = done ? proceed : restart;
+  }
+
+  function clearAnswers() {
+    form.reset();
+    try { localStorage.removeItem(DRAFT_KEY); } catch (error) { /* нечего удалять */ }
   }
 
   function showStatus(message, link) {
@@ -292,8 +340,9 @@
   });
   form.addEventListener("submit", event => { event.preventDefault(); if (!runner.hidden) goNext(); });
   next.addEventListener("click", () => { clearTimeout(moving); goNext(); });
-  back.addEventListener("click", () => { clearTimeout(moving); showStep(Math.max(position - 1, 0), true); });
-  document.getElementById("editAnswers").addEventListener("click", () => { hideResult(); showStep(0, true); });
+  back.addEventListener("click", () => { clearTimeout(moving); openStep(Math.max(position - 1, 0)); });
+  toResult.addEventListener("click", () => { clearTimeout(moving); remember({ view: "result" }); showResult(false); });
+  document.getElementById("editAnswers").addEventListener("click", () => openStep(0));
   contact.addEventListener("input", saveDraft);
   document.getElementById("sendWhatsApp").addEventListener("click", sendWhatsApp);
   document.getElementById("sendEmail").addEventListener("click", sendEmail);
@@ -305,17 +354,32 @@
   document.getElementById("printResult").addEventListener("click", () => { printWhenReady(); track("readiness_check_send", { method: "print" }); });
   document.getElementById("clearCheck").addEventListener("click", () => {
     if (!window.confirm(t.confirmClear)) return;
-    form.reset();
-    try { localStorage.removeItem(DRAFT_KEY); } catch (error) { /* нечего удалять */ }
-    hideResult();
-    showStep(0);
+    clearAnswers();
+    openStep(0, true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   document.querySelectorAll(".audit-example").forEach(item => item.addEventListener("toggle", () => { if (item.open) track("readiness_check_why", { question: item.closest("fieldset").id }); }));
 
+  function showState(state) {
+    clearTimeout(moving);
+    const hasAnswers = answers().some(value => value !== null);
+    if (state && state.view === "result" && firstEmpty() === -1) showResult(false);
+    else if (state && state.view === "question" && Number.isInteger(state.place)) showStep(hasAnswers ? state.place : 0, true);
+    else if (hasAnswers) showResume();
+    else showStep(0);
+  }
+  window.addEventListener("popstate", event => showState(event.state));
+
+  // Смена языка посреди самопроверки продолжает с того же места без вопроса.
+  const fromOtherLanguage = /\/tools\/(ru|kz|en)\/readiness-check\.html/.test(document.referrer) && document.referrer.startsWith(location.origin);
   const restored = restoreDraft();
-  const firstEmpty = ORDER.findIndex((question, place) => !isAnswered(place));
-  showStep(Math.max(firstEmpty, 0));
-  if (restored && firstEmpty === -1) { showResult(false); showStatus(t.restored); }
-  else if (restored) document.getElementById("restoredNote").hidden = false;
+  if (restored && fromOtherLanguage) {
+    const place = firstEmpty();
+    const state = place === -1 ? { view: "result" } : { view: "question", place };
+    remember(state, true);
+    showState(state);
+  } else {
+    remember({ view: "start" }, true);
+    showState(null);
+  }
 })();
