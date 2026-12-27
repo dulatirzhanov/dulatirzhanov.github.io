@@ -14,10 +14,12 @@
   const CALENDLY = "https://calendly.com/dulat/consultations";
   const DRAFT_KEY = "dulatedu.readinessCheck.v1";
   const LINK_LIMIT = 3500;
-  const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
   const questions = t.questions;
   const total = questions.length;
   const MAX = total * 2;
+  // Порядок показа: первым идет спокойный вопрос о плане развития, вопросы о лицензии и защите детей после него.
+  // Ответы, баллы, черновик и печать по-прежнему считаются по номеру вопроса в readiness-copy.js.
+  const ORDER = [4, 0, 1, 2, 3, 5, 6, 7, 8, 9];
 
   // Казахские названия месяцев есть не во всех браузерах: дата собирается вручную.
   const KK_MONTHS = ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"];
@@ -34,17 +36,20 @@
     const name = `q${index + 1}`;
     const mark = q.stop ? `<span class="check-stop">${t.stopMark}</span>` : "";
     const options = (q.options || t.options).map(([label, value]) => `<label class="check-option"><input type="radio" name="${name}" value="${value}"><span>${escapeHtml(label)}</span></label>`).join("");
-    return `<fieldset class="check-q${q.stop ? " is-stop" : ""}" id="${q.id}"><legend><b>${index + 1}.</b> ${escapeHtml(q.title)}${mark}</legend><p class="check-text">${escapeHtml(q.text)}</p><details class="audit-example"><summary>${t.whyLabel}</summary><p>${escapeHtml(q.why)}</p></details><div class="check-options">${options}</div></fieldset>`;
+    return `<fieldset class="check-q${q.stop ? " is-stop" : ""}" id="${q.id}" tabindex="-1" hidden><legend>${escapeHtml(q.title)}${mark}</legend><p class="check-text">${escapeHtml(q.text)}</p><div class="check-options">${options}</div><details class="audit-example"><summary>${t.whyLabel}</summary><p>${escapeHtml(q.why)}</p></details></fieldset>`;
   }
-
-  const formSections = t.sections.map((section, sectionIndex) => `<section class="audit-section is-wide"><div class="audit-section-head"><span>${ROMAN[sectionIndex]}</span><div><h2>${section.title}</h2><p>${section.note}</p></div></div><div class="check-list">${section.questions.map(questionBlock).join("")}</div></section>`).join("");
 
   app.innerHTML = `<div class="tool-view audit-view check-view">
     <nav class="tool-nav"><a href="${homes[lang]}">dulatedu.com</a><span class="language-switch"><a href="${routes.kk}"${lang === "kk" ? ' aria-current="page"' : ""}>KZ</a><a href="${routes.en}"${lang === "en" ? ' aria-current="page"' : ""}>EN</a><a href="${routes.ru}"${lang === "ru" ? ' aria-current="page"' : ""}>RU</a></span></nav>
-    <main><header class="tool-hero"><div class="tool-eyebrow">${t.eyebrow}</div><h1>${t.title}</h1><p class="tool-lede">${t.lede}</p><p class="privacy-note">${t.privacy}</p></header>
-    <section class="audit-overview">${t.metrics.map(item => `<div><strong>${item[0]}</strong><span>${item[1]}</span></div>`).join("")}</section>
-    <form id="checkForm" novalidate>${formSections}
-    <section class="audit-complete check-progress"><p id="progressText">${t.progress(0, total)}</p><div class="completion-bar"><span id="progressBar"></span></div><div class="audit-actions"><button type="button" class="button primary" id="showResult">${t.showResult}</button></div><p class="audit-status" id="needAll" role="status" aria-live="polite" hidden></p></section>
+    <main><header class="tool-hero"><div class="tool-eyebrow">${t.eyebrow}</div><h1>${t.title}</h1><p class="tool-lede">${t.short}</p></header>
+    <form id="checkForm" novalidate>
+    <section class="check-runner" id="checkRunner">
+      <p class="check-count" id="progressText" aria-live="polite"></p><div class="completion-bar"><span id="progressBar"></span></div>
+      <p class="audit-status" id="restoredNote" role="status" hidden>${t.restored}</p>
+      <div class="check-list">${ORDER.map(questionBlock).join("")}</div>
+      <div class="check-nav"><button type="button" class="button quiet" id="stepBack">${t.back}</button><button type="button" class="button primary" id="stepNext">${t.next}</button></div>
+    </section>
+    <section class="check-about" id="checkAbout"><p>${t.lede} ${t.metrics[1][1]}.</p><p class="privacy-note">${t.privacy}</p></section>
     <section class="check-result" id="checkResult" tabindex="-1" hidden aria-live="polite">
       <p class="check-rubric">${t.resultRubric}</p>
       <div class="check-score"><strong id="levelName"></strong><span id="scoreLine"></span></div>
@@ -55,6 +60,7 @@
       <ol class="check-steps" id="stepsList"></ol>
       <p class="check-method">${t.method}</p>
       <p class="check-method">${t.disclaimer}</p>
+      <div class="audit-actions"><button type="button" class="button quiet" id="editAnswers">${t.edit}</button></div>
     </section>
     <section class="audit-complete check-talk" id="checkTalk" hidden><div><h2>${t.talkTitle}</h2><p>${t.talkText}</p></div>
       <div class="audit-actions"><a class="button primary" id="bookCall" href="${CALENDLY}" target="_blank" rel="noopener noreferrer">${t.book}</a></div>
@@ -132,15 +138,42 @@
       <p class="cp-note">${escapeHtml(t.method)}</p><p class="cp-note">${escapeHtml(t.printNote)}</p>`;
   }
 
-  function update() {
-    const values = answers();
-    const done = values.filter(value => value !== null).length;
-    document.getElementById("progressText").textContent = t.progress(done, total);
-    document.getElementById("progressBar").style.width = `${done / total * 100}%`;
-    if (!resultBox.hidden) {
-      if (done === total) renderResult();
-      else { resultBox.hidden = true; talkBox.hidden = true; }
+  const runner = document.getElementById("checkRunner");
+  const about = document.getElementById("checkAbout");
+  const back = document.getElementById("stepBack");
+  const next = document.getElementById("stepNext");
+  let position = 0;
+
+  const isAnswered = place => answers()[ORDER[place]] !== null;
+
+  // Один вопрос на экране. focus нужен после ответа: экранный диктор читает следующий вопрос.
+  function showStep(place, focus) {
+    position = place;
+    const active = questions[ORDER[place]].id;
+    form.querySelectorAll(".check-q").forEach(box => { box.hidden = box.id !== active; });
+    document.getElementById("progressText").textContent = t.step(place + 1, total);
+    document.getElementById("progressBar").style.width = `${answers().filter(value => value !== null).length / total * 100}%`;
+    back.hidden = place === 0;
+    about.hidden = place !== 0;
+    updateNext();
+    if (focus) {
+      document.getElementById(active).focus({ preventScroll: true });
+      if (runner.getBoundingClientRect().top < 0) runner.scrollIntoView({ block: "start" });
     }
+  }
+
+  function updateNext() {
+    next.hidden = !isAnswered(position);
+    next.textContent = position === total - 1 ? t.showResult : t.next;
+  }
+
+  function goNext() {
+    if (!isAnswered(position)) return;
+    document.getElementById("restoredNote").hidden = true;
+    if (position < total - 1) { showStep(position + 1, true); return; }
+    const missing = ORDER.findIndex((question, place) => !isAnswered(place));
+    if (missing !== -1) showStep(missing, true);
+    else showResult(true);
   }
 
   function saveDraft() {
@@ -164,23 +197,24 @@
     } catch (error) { return false; }
   }
 
-  function showResult(scroll) {
-    const values = answers();
-    const missing = values.findIndex(value => value === null);
-    const need = document.getElementById("needAll");
-    if (missing !== -1) {
-      need.textContent = t.needAll;
-      need.hidden = false;
-      const first = form.querySelector(`input[name="q${missing + 1}"]`);
-      if (first) { first.closest("fieldset").scrollIntoView({ behavior: "smooth", block: "center" }); first.focus({ preventScroll: true }); }
-      return;
-    }
-    need.hidden = true;
+  // fresh: результат получен сейчас. При восстановлении черновика событие в счетчик не уходит.
+  function showResult(fresh) {
     const { score, level } = renderResult();
+    runner.hidden = true;
+    about.hidden = true;
     resultBox.hidden = false;
     talkBox.hidden = false;
-    if (scroll) { resultBox.scrollIntoView({ behavior: "smooth", block: "start" }); resultBox.focus({ preventScroll: true }); }
+    if (!fresh) return;
+    resultBox.scrollIntoView({ block: "start" });
+    resultBox.focus({ preventScroll: true });
     track("readiness_check_result", { level, score });
+  }
+
+  function hideResult() {
+    resultBox.hidden = true;
+    talkBox.hidden = true;
+    status.hidden = true;
+    runner.hidden = false;
   }
 
   function showStatus(message, link) {
@@ -237,14 +271,30 @@
   }
 
   let started = false;
+  const counted = new Set();
   form.addEventListener("change", event => {
     if (event.target.type !== "radio") return;
     if (!started) { started = true; track("readiness_check_start"); }
-    update();
+    if (!counted.has(position)) { counted.add(position); track("readiness_check_step", { step: position + 1, question: questions[ORDER[position]].id }); }
     saveDraft();
+    updateNext();
   });
+  // Касание или клик сразу ведет к следующему вопросу. С клавиатуры стрелки меняют ответ, дальше ведет кнопка.
+  let pointed = false;
+  form.addEventListener("pointerdown", event => { pointed = Boolean(event.target.closest(".check-option")); });
+  form.addEventListener("keydown", () => { pointed = false; });
+  let moving = 0;
+  form.addEventListener("click", event => {
+    if (event.target.type !== "radio" || !pointed) return;
+    pointed = false;
+    clearTimeout(moving);
+    moving = setTimeout(goNext, 220);
+  });
+  form.addEventListener("submit", event => { event.preventDefault(); if (!runner.hidden) goNext(); });
+  next.addEventListener("click", () => { clearTimeout(moving); goNext(); });
+  back.addEventListener("click", () => { clearTimeout(moving); showStep(Math.max(position - 1, 0), true); });
+  document.getElementById("editAnswers").addEventListener("click", () => { hideResult(); showStep(0, true); });
   contact.addEventListener("input", saveDraft);
-  document.getElementById("showResult").addEventListener("click", () => showResult(true));
   document.getElementById("sendWhatsApp").addEventListener("click", sendWhatsApp);
   document.getElementById("sendEmail").addEventListener("click", sendEmail);
   document.getElementById("bookCall").addEventListener("click", () => track("readiness_check_book"));
@@ -257,17 +307,15 @@
     if (!window.confirm(t.confirmClear)) return;
     form.reset();
     try { localStorage.removeItem(DRAFT_KEY); } catch (error) { /* нечего удалять */ }
-    status.hidden = true;
-    resultBox.hidden = true;
-    talkBox.hidden = true;
-    update();
+    hideResult();
+    showStep(0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   document.querySelectorAll(".audit-example").forEach(item => item.addEventListener("toggle", () => { if (item.open) track("readiness_check_why", { question: item.closest("fieldset").id }); }));
 
-  if (restoreDraft()) {
-    update();
-    if (answers().every(value => value !== null)) { showResult(false); showStatus(t.restored); }
-    else { const need = document.getElementById("needAll"); need.textContent = t.restored; need.hidden = false; }
-  } else update();
+  const restored = restoreDraft();
+  const firstEmpty = ORDER.findIndex((question, place) => !isAnswered(place));
+  showStep(Math.max(firstEmpty, 0));
+  if (restored && firstEmpty === -1) { showResult(false); showStatus(t.restored); }
+  else if (restored) document.getElementById("restoredNote").hidden = false;
 })();

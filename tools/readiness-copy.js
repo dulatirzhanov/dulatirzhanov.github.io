@@ -9,6 +9,8 @@
   window.CHECK_COPY = {
     ru: {
       title: "Готова ли школа к аккредитации?", eyebrow: "Самопроверка",
+      short: "10 вопросов, около 5 минут. Результат сразу, контакты оставлять не нужно.",
+      step: (n, total) => `Вопрос ${n} из ${total}`, back: "Назад", next: "Дальше", edit: "Изменить ответы",
       lede: "Десять вопросов, которые оценщики задают школе в первую очередь. Ответьте честно, и вы увидите, с чего начать подготовку.",
       privacy: "Ответы остаются в этом браузере. Сайт ничего не отправляет сам: результат уходит, только если вы отправите его в WhatsApp или по почте.",
       metrics: [["10 вопросов", "Три варианта ответа на каждый"], ["Около 5 минут", "Отвечайте за школу целиком, по тому, что можно показать"], ["Результат сразу", "Уровень готовности и первые шаги"]],
@@ -96,6 +98,8 @@
 
     en: {
       title: "Is your school ready for accreditation?", eyebrow: "Self-check",
+      short: "10 questions, about 5 minutes. Instant result, no contact details needed.",
+      step: (n, total) => `Question ${n} of ${total}`, back: "Back", next: "Next", edit: "Change answers",
       lede: "Ten questions evaluators ask a school first. Answer honestly and you will see where to start preparing.",
       privacy: "Your answers stay in this browser. The site sends nothing by itself: the result leaves only if you send it by WhatsApp or email.",
       metrics: [["10 questions", "Three possible answers to each"], ["About 5 minutes", "Answer for the whole school, by what you can show"], ["Instant result", "Readiness level and first steps"]],
@@ -183,6 +187,8 @@
 
     kk: {
       title: "Мектеп акредиттеуге дайын ба?", eyebrow: "Өзін-өзі тексеру",
+      short: "10 сұрақ, шамамен 5 минут. Нәтижесі бірден шығады, байланыс деректері қажет емес.",
+      step: (n, total) => `Сұрақ ${n} / ${total}`, back: "Артқа", next: "Келесі", edit: "Жауаптарды өзгерту",
       lede: "Бағалаушылар мектепке қоятын 10 сұрақ. Шынайы жауап беріңіз, тест нәтижесінде дайындықты неден бастау керегін көресіз.",
       privacy: "Жауаптарыңыз осы браузерде ғана сақталады. Сайт өздігінен ештеңе жинақтап жібермейді: нәтижесімен бөліскіңіз келсе WhatsApp немесе пошта арқылы өзіңіз жіберсеңіз ғана көремін.",
       metrics: [["10 сұрақ", "Әрқайсысына үш жауап нұсқасы"], ["Шамамен 5 минут", "Бүкіл мектеп атынан, көрсете алатын деректерге сүйеніп жауап беріңіз"], ["Нәтижесі бірден", "Дайындық деңгейі және алғашқы қадамдар көрсетіледі"]],
